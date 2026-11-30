@@ -20,12 +20,8 @@ if (isset($_SESSION['usuario'])) {
     $_SESSION['usuario'] = isset($datosUsuario['usuario']) ? $datosUsuario['usuario'] : '';
     $_SESSION['rol'] = isset($datosUsuario['rol']) ? $datosUsuario['rol'] : '';
     $_SESSION['foto'] = isset($datosUsuario['fotoU']) ? 'data:image/jpeg;base64,' . base64_encode($datosUsuario['fotoU']) : BASE_URL . 'imagenes/default-profile.png';
-  } else {
-    echo 'No se encontró el usuario en la base de datos.';
   }
-  $stmt->close(); // Cierra el statement
-} else {
-  echo 'No hay sesión activa.';
+  $stmt->close();
 }
 
 $rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : '';
@@ -93,24 +89,26 @@ echo '</pre>';
         </a>
 
         <div class="header-btn-group">
+          <?php if (!empty($usuario)): ?>
           <a href="#" class="btn btn-primary profile-btn" aria-label="Profile Menu">
             <img src="<?php echo isset($_SESSION['foto']) ? $_SESSION['foto'] : 'default-profile.png'; ?>" alt="Perfil" class="profile-img">
           </a>
 
           <div class="profile-menu" id="profileMenu">
             <ul>
-
               <?php if ($rol == 'admin'): ?>
-                <li><a href="../Controlador/Controlador.php?campo=1">Modo Admin</a></li>
+                <li><a href="../Controlador/controlador.php?campo=1">Modo Admin</a></li>
               <?php endif; ?>
               <li><a href="../Controlador/controlador.php?campo=17">Reservas</a></li>
               <?php if ($rol == 'usuario'): ?>
-                <li><a href="../Controlador/Controlador.php?campo=18">Perfil</a></li>
+                <li><a href="../Controlador/controlador.php?campo=18">Perfil</a></li>
               <?php endif; ?>
-
               <li><a href="../index.php">Salir</a></li>
             </ul>
           </div>
+          <?php else: ?>
+          <a href="../contenido/RegistroU/ingreso.php" class="btn btn-primary">Registrate</a>
+          <?php endif; ?>
 
           <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
             <ion-icon name="menu-outline"></ion-icon>

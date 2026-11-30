@@ -3,29 +3,25 @@ session_start();
 include("../Config/conexion.php");
 
 
-if (isset($_SESSION['usuario'])) {
-    $usuario = $_SESSION['usuario'];
-    //echo 'Usuario de sesión: ' . htmlspecialchars($usuario); // Verifica el valor de la sesión
-
-
-    $stmt = $conn->prepare("SELECT usuario, rol, fotoU FROM usuarios WHERE usuario = ?");
-    $stmt->bind_param("s", $usuario);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
-
-    if ($resultado && $resultado->num_rows > 0) {
-        $datosUsuario = $resultado->fetch_assoc();
-
-        $_SESSION['usuario'] = isset($datosUsuario['usuario']) ? $datosUsuario['usuario'] : '';
-        $_SESSION['rol'] = isset($datosUsuario['rol']) ? $datosUsuario['rol'] : '';
-        $_SESSION['foto'] = isset($datosUsuario['fotoU']) ? 'data:image/jpeg;base64,' . base64_encode($datosUsuario['fotoU']) : 'default-profile.png';
-    } else {
-        echo 'No se encontró el usuario en la base de datos.';
-    }
-    $stmt->close();
-} else {
-    echo 'No hay sesión activa.';
+if (!isset($_SESSION['usuario']) || (isset($_SESSION['rol']) && $_SESSION['rol'] !== 'admin')) {
+    header("Location: ../contenido/RegistroU/ingreso.php");
+    exit();
 }
+
+$usuario = $_SESSION['usuario'];
+$stmt = $conn->prepare("SELECT usuario, rol, fotoU FROM usuarios WHERE usuario = ?");
+$stmt->bind_param("s", $usuario);
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+if ($resultado && $resultado->num_rows > 0) {
+    $datosUsuario = $resultado->fetch_assoc();
+
+    $_SESSION['usuario'] = isset($datosUsuario['usuario']) ? $datosUsuario['usuario'] : '';
+    $_SESSION['rol'] = isset($datosUsuario['rol']) ? $datosUsuario['rol'] : '';
+    $_SESSION['foto'] = isset($datosUsuario['fotoU']) ? 'data:image/jpeg;base64,' . base64_encode($datosUsuario['fotoU']) : 'default-profile.png';
+}
+$stmt->close();
 /*
 // Imprime el contenido de la sesión
 echo '<pre>';

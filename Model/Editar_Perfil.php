@@ -1,54 +1,50 @@
 <?php
-session_start(); 
-include("../Config/conexion.php");
+session_start();
+require_once(__DIR__ . "/../Config/conexion.php");
 
-$message = ''; // Inicializar el mensaje
+$message = '';
 
 if (isset($_SESSION['usuario'])) {
     $usuario = $_SESSION['usuario'];
 
-    // Validar y sanear los datos del formulario
-    $nombre = $_POST['nombre'];
-    $apellido = $_POST['apellido'];
-    $correo = $_POST['correo'];
-    $direccion = $_POST['direccion'];
-    $telefono = $_POST['telefono'];
-    $cedula = $_POST['cedula'];
+    $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
+    $apellido = isset($_POST['apellido']) ? trim($_POST['apellido']) : '';
+    $correo = isset($_POST['correo']) ? trim($_POST['correo']) : '';
+    $direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : '';
+    $telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
+    $cedula = isset($_POST['cedula']) ? trim($_POST['cedula']) : '';
 
-    // Manejo de la foto de perfil
-    $fotoU = $_FILES['fotoU']['tmp_name'];
-    if ($fotoU) {
-        $fotoUData = file_get_contents($fotoU);
-        $fotoUData = mysqli_real_escape_string($conn, $fotoUData);
-        $updateFoto = ", fotoU = '$fotoUData'";
-    } else {
-        $updateFoto = "";
-    }
-
-    // Consulta para actualizar el perfil
-    $sql = "UPDATE usuarios SET nombre = ?, apellido = ?, correo = ?, direccion = ?, telefono = ?, cedula = ? $updateFoto WHERE usuario = ?";
-    $stmt = $conn->prepare($sql);
-    if ($stmt === false) {
-        $message = 'Error al preparar la consulta: ' . $conn->error;
-    } else {
-        // Vincula los parámetros y ejecuta la consulta
-        $stmt->bind_param("sssssss", $nombre, $apellido, $correo, $direccion, $telefono, $cedula, $usuario);
-        $stmt->execute();
-
-        if ($stmt->affected_rows > 0) {
+    if (isset($_FILES['fotoU']) && $_FILES['fotoU']['error'] === UPLOAD_ERR_OK && !empty($_FILES['fotoU']['tmp_name'])) {
+        $fotoUData = file_get_contents($_FILES['fotoU']['tmp_name']);
+        $sql = "UPDATE usuarios SET nombre = ?, apellido = ?, correo = ?, direccion = ?, telefono = ?, cedula = ?, fotoU = ? WHERE usuario = ?";
+        $stmt = mysqli_prepare($conn, $sql);
+        if ($stmt) {
+            $null = NULL;
+            mysqli_stmt_bind_param($stmt, "ssssssbs", $nombre, $apellido, $correo, $direccion, $telefono, $cedula, $null, $usuario);
+            mysqli_stmt_send_long_data($stmt, 6, $fotoUData);
+            mysqli_stmt_execute($stmt);
             $message = "Perfil actualizado con éxito.";
-        } else {
-            $message = "No se realizaron cambios en el perfil.";
+            mysqli_stmt_close($stmt);
         }
-        $stmt->close();
+    } else {
+        $sql = "UPDATE usuarios SET nombre = ?, apellido = ?, correo = ?, direccion = ?, telefono = ?, cedula = ? WHERE usuario = ?";
+        $stmt = mysqli_prepare($conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "sssssss", $nombre, $apellido, $correo, $direccion, $telefono, $cedula, $usuario);
+            mysqli_stmt_execute($stmt);
+            $message = "Perfil actualizado con éxito.";
+            mysqli_stmt_close($stmt);
+        }
     }
 } else {
-    $message = "La sesión no ha sido iniciada o el usuario no está establecido.";
+    $message = "La sesión no ha sido iniciada.";
 }
 
-$conn->close();
+mysqli_close($conn);
 
-// Redirige a la página de edición de perfil con el mensaje
-header("Location: ../Vista/editar_perfil.php?message=" . urlencode($message));
+$redirect = (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') 
+    ? "../Vista/editar_perfil.php" 
+    : "../Vista/edit_perfil_U.php";
+
+header("Location: " . $redirect . "?message=" . urlencode($message));
 exit;
-?>
