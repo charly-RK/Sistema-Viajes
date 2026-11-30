@@ -1,20 +1,15 @@
 <?php
-// Paso 1. Conexion a una base de datos de php
-$servername = "localhost";
-$username = "root";
-$password = '';
-$databasename = "agencia";
+// Centralized Database Connection Configuration
 
-// Create a connection to the database
-$conn = mysqli_connect($servername, $username, $password, $databasename);
+$servername   = getenv('DB_HOST') ?: 'localhost';
+$username     = getenv('DB_USER') ?: 'root';
+$password     = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+$databasename = getenv('DB_NAME') ?: 'agencia';
+$port         = getenv('DB_PORT') ? intval(getenv('DB_PORT')) : 3306;
 
-// Check if the connection was successful
-/*if ($conn) {
-  echo "Conectado";
-} else {
-  echo "Desconectado";
-}*/
+// Create connection to database
+$conn = mysqli_connect($servername, $username, $password, $databasename, $port);
 
-// Close the connection
-//mysqli_close($conn);
-?>
+if (!$conn) {
+    error_log("Database connection failed: " . mysqli_connect_error());
+}

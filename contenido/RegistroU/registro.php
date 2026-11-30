@@ -1,62 +1,83 @@
 <?php
 session_start();
+require_once(__DIR__ . "/../../Config/conexion.php");
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "agencia";
-
-// Crear conexión
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Verificar conexión
-if ($conn->connect_error) {
-    die("Conexión fallida: " . $conn->connect_error);
+if (!$conn) {
+    die("Conexión fallida a la base de datos.");
 }
 
-$message = ''; // Inicializar el mensaje
+$message = '';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $usuario = $_POST['usuario'];
-    $correo = $_POST['correo'];
-    $contra = password_hash($_POST['contra'], PASSWORD_BCRYPT);
+    $usuario = isset($_POST['usuario']) ? trim($_POST['usuario']) : '';
+    $correo  = isset($_POST['correo']) ? trim($_POST['correo']) : '';
+    $rawPass = isset($_POST['contra']) ? $_POST['contra'] : '';
 
-    // Escapar valores para prevenir inyecciones SQL
-    $usuario = $conn->real_escape_string($usuario);
-    $correo = $conn->real_escape_string($correo);
-    $contra = $conn->real_escape_string($contra);
-
-    // Verificar el correo electrónico utilizando la API de Hunter.io
-    $api_key = 'ac7d05c79e6e3b043e872be5cf394bfa8fb2f14f'; // Reemplaza 'TU_CLAVE_API' con tu clave API de Hunter.io
-    $url = "https://api.hunter.io/v2/email-verifier?email=" . urlencode($correo) . "&api_key=" . $api_key;
-
-    // Realiza la solicitud usando cURL
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-    $response = curl_exec($ch);
-    curl_close($ch);
-
-    $result = json_decode($response, true);
-
-    // Verifica si la respuesta tiene los campos esperados
-    if (isset($result['data']['result']) && $result['data']['result'] == 'deliverable') {
-        $sql = "INSERT INTO usuarios (usuario, correo, contra)
-                VALUES ('$usuario', '$correo', '$contra')";
-
-        if ($conn->query($sql) === TRUE) {
-            $message = "Registro exitoso. Ahora puedes iniciar sesión.";
-        } else {
-            $message = "Error: " . $sql . "<br>" . $conn->error;
-        }
+    if (empty($usuario) || empty($correo) || empty($rawPass)) {
+        $message = "Por favor completa todos los campos requeridos.";
+    } elseif (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+        $message = "El formato del correo electrónico no es válido.";
     } else {
-        $message = "El correo electrónico no es válido.";
+        $contra = password_hash($rawPass, PASSWORD_BCRYPT);
+
+        // Optional Hunter.io verification if API key is configured
+        $apiKey = getenv('HUNTER_API_KEY');
+        $emailValid = true;
+
+        if (!empty($apiKey)) {
+            $url = "https://api.hunter.io/v2/email-verifier?email=" . urlencode($correo) . "&api_key=" . urlencode($apiKey);
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+            $response = curl_exec($ch);
+            curl_close($ch);
+
+            if ($response) {
+                $result = json_decode($response, true);
+                if (isset($result['data']['result']) && $result['data']['result'] === 'undeliverable') {
+                    $emailValid = false;
+                }
+            }
+        }
+
+        if (!$emailValid) {
+            $message = "El correo electrónico no es válido o no existe.";
+        } else {
+            // Check if username or email already exists
+            $checkStmt = mysqli_prepare($conn, "SELECT id_user FROM usuarios WHERE usuario = ? OR correo = ?");
+            if ($checkStmt) {
+                mysqli_stmt_bind_param($checkStmt, "ss", $usuario, $correo);
+                mysqli_stmt_execute($checkStmt);
+                mysqli_stmt_store_result($checkStmt);
+
+                if (mysqli_stmt_num_rows($checkStmt) > 0) {
+                    $message = "El nombre de usuario o correo ya se encuentra registrado.";
+                } else {
+                    // Insert new user with prepared statement
+                    $insertStmt = mysqli_prepare($conn, "INSERT INTO usuarios (usuario, correo, contra, rol, nombre, apellido, cedula, direccion) VALUES (?, ?, ?, 'usuario', '', '', '', '')");
+                    if ($insertStmt) {
+                        mysqli_stmt_bind_param($insertStmt, "sss", $usuario, $correo, $contra);
+                        if (mysqli_stmt_execute($insertStmt)) {
+                            $message = "Registro exitoso. Ahora puedes iniciar sesión.";
+                        } else {
+                            $message = "Error al registrar el usuario: " . mysqli_stmt_error($insertStmt);
+                        }
+                        mysqli_stmt_close($insertStmt);
+                    } else {
+                        $message = "Error del sistema al preparar la creación de cuenta.";
+                    }
+                }
+                mysqli_stmt_close($checkStmt);
+            } else {
+                $message = "Error del sistema al validar datos existentes.";
+            }
+        }
     }
 }
 
-$conn->close();
+mysqli_close($conn);
 
-// Redirige a la página de inicio de sesión o registro con el mensaje
 header("Location: ./ingreso.php?message=" . urlencode($message));
-exit;
+exit();
 ?>

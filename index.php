@@ -1,11 +1,5 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = '';
-$databasename = "agencia";
-
-
-$conn = mysqli_connect($servername, $username, $password, $databasename);
+require_once(__DIR__ . '/Config/conexion.php');
 
 
 // Consulta para obtener los destinos
