@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -119,7 +119,7 @@ echo '</pre>';
         <main>
             <h1>Modificar Registro de Destino</h1>
             <div class="form-container">
-                <form id="modificarDestinoForm" action="../Model/Modificar_Destino.php" method="post" enctype="multipart/form-data">
+                <form id="modificarDestinoForm" action="../Modelo/Modificar_Destino.php" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="id_destino" value="<?php echo htmlspecialchars($destino['id_destino']); ?>">
 
                     <div class="form-header">

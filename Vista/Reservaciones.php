@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 include("../Config/conexion.php");
 session_start(); // Inicia la sesión
@@ -278,7 +278,7 @@ if (!$result) {
 
               const formData = new FormData(form);
 
-              fetch('../Model/Cancelar_Reservas.php', {
+              fetch('../Modelo/Cancelar_Reservas.php', {
                   method: 'POST',
                   body: formData
                 })

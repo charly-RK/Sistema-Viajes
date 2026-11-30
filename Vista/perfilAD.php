@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -141,7 +141,7 @@ if ($result->num_rows > 0) {
             <h1>Perfil del Usuario</h1>
 
 
-            <?php include("../Model/PerfilAD.php"); ?>
+            <?php include("../Modelo/PerfilAD.php"); ?>
 
             <div class="profile-container">
                 <div class="profile-image">

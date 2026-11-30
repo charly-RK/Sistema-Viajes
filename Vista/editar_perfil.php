@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión solo una vez
 
 include("../Config/conexion.php");
@@ -105,7 +105,7 @@ echo '</pre>';
             <h1>Perfil del Usuario</h1>
 
             <!-- Incluye el perfil PHP aquí -->
-            <?php include("../Model/PerfilAD.php"); ?>
+            <?php include("../Modelo/PerfilAD.php"); ?>
 
             <div class="profile-container">
                 <div class="profile-image">
@@ -116,7 +116,7 @@ echo '</pre>';
                     <?php } ?>
                 </div>
                 <div class="profile-details">
-                    <form action="../Model/Editar_Perfil.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+                    <form action="../Modelo/Editar_Perfil.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
                         <div class="form-group">
                             <label for="nombre">Nombre</label>
                             <input type="text" id="nombre" name="nombre" value="<?php echo htmlspecialchars($nombre); ?>" required>

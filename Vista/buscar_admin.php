@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -212,7 +212,7 @@ echo '</pre>';
                         echo "<p>$descripcion</p>";
                         echo "<div class='buttons'>";
                         echo "<a href='../Controlador/Controlador.php?campo=11&id_destino=$id_destino' class='buy'>Editar</a>";
-                        echo "<a href='../Model/Eliminar_Destino.php?id_destino=$id_destino' class='cart' data-id='$id_destino'>Eliminar</a>";
+                        echo "<a href='../Modelo/Eliminar_Destino.php?id_destino=$id_destino' class='cart' data-id='$id_destino'>Eliminar</a>";
                         echo "</div>";
                         echo "</div>";
                     }
@@ -1290,7 +1290,7 @@ echo '</pre>';
                 const confirmacion = confirm('¿Estás seguro de que deseas eliminar este destino?');
                 if (confirmacion) {
 
-                    window.location.href = `../Model/Eliminar_Destino.php?id_destino=${destinoId}`;
+                    window.location.href = `../Modelo/Eliminar_Destino.php?id_destino=${destinoId}`;
                 }
             });
         });

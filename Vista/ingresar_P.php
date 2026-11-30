@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -140,7 +140,7 @@ if ($result->num_rows > 0) {
             <h1>Nuevo Registro de Paquete</h1>
             <!-- Formulario de Paquete -->
             <div class="form-container">
-                <form id="paqueteForm" action="../Model/Ingresar_P.php" method="post" enctype="multipart/form-data">
+                <form id="paqueteForm" action="../Modelo/Ingresar_P.php" method="post" enctype="multipart/form-data">
                     <div class="form-header">
                         <div class="title">
                             <h1>Nuevo Paquete</h1>

@@ -17,9 +17,9 @@ Sistema-Viajes/
 │   └── conexion.php           # Centralized database connection with environment variable support
 ├── Controlador/
 │   └── controlador.php        # Central request dispatcher and routing controller
-├── database/
+├── BaseDatos/
 │   └── schema.sql             # SQL schema and DDL definitions
-├── Model/
+├── Modelo/
 │   ├── Eliminar_Destino.php   # Destination deletion handler
 │   ├── Eliminar_Paquete.php   # Package deletion handler
 │   ├── Ingresar_D.php         # Destination creation handler
@@ -36,13 +36,12 @@ Sistema-Viajes/
 │   ├── mostrar_Destinos.php   # Admin destinations listing
 │   ├── mostrar_Paquetes.php   # Admin packages listing
 │   └── *.php                  # Supporting views and modals
-├── vis/                       # Public visitor views (unauthenticated landing)
 ├── contenido/
 │   ├── admin.css / admin.js   # Admin dashboard styling and scripts
 │   └── RegistroU/
 │       ├── login.php          # Authentication verification and session assignment
 │       ├── registro.php       # Account creation with input validation
-│       └── Ingreso.php        # Login / registration UI
+│       └── ingreso.php        # Login / registration UI
 ├── fpdf186/                   # FPDF library for PDF document generation
 ├── docs/
 │   └── architecture.md        # Architectural documentation
@@ -55,9 +54,9 @@ Sistema-Viajes/
 ## 4. Layers and boundaries
 - **Front Controller / Router (`Controlador/controlador.php`):**
   Accepts query parameters (`campo`) and dispatches requests to the corresponding view or admin module.
-- **Views Layer (`Vista/`, `vis/`, `index.php`):**
+- **Views Layer (`Vista/`, `index.php`):**
   Renders HTML interfaces, consumes session state, and presents travel catalogs and booking forms.
-- **Action Models (`Model/`):**
+- **Action Models (`Modelo/`):**
   Processes mutations (create, update, delete, reserve) using prepared statements against MySQL.
 - **Configuration Layer (`Config/`):**
   Provides a single database connection instance (`$conn`) configured through environment variables with standard local fallbacks.
@@ -70,7 +69,7 @@ Sistema-Viajes/
   - `paquetes`: Booking packages tied to a destination, defined by start date, end date, price, and maximum passenger capacity (`cantidad_personas_max`).
   - `reservas`: Bookings created by users for a specific package and quantity of passengers.
 - **Transactions & Concurrency Control:**
-  - Booking reservations (`Model/Reservaciones.php`) runs inside `mysqli_begin_transaction`.
+  - Booking reservations (`Modelo/Reservaciones.php`) runs inside `mysqli_begin_transaction`.
   - The target package is locked using `SELECT cantidad_personas_max FROM paquetes WHERE id_paquete = ? FOR UPDATE`.
   - Capacity check, reservation creation, and capacity decrement execute atomically before `mysqli_commit`.
 

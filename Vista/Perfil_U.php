@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -197,7 +197,7 @@ echo '</pre>';
       <!--INICIO P-->
 
       <!-- Incluye el perfil PHP-->
-      <?php include("../Model/PerfilMos.php"); ?>
+      <?php include("../Modelo/PerfilMos.php"); ?>
 
 
 

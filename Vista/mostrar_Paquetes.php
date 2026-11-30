@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -160,7 +160,7 @@ echo '</pre>';
                         echo "<p>Máximo de Personas: $cantidad_personas_max</p>";
                         echo "<div class='buttons'>";
                         echo "<a href='../Controlador/Controlador.php?campo=10&id_paquete=$id_paquete' class='buy'>Editar</a>";
-                        echo "<a href='../Model/Eliminar_Paquete.php?id_paquete=$id_paquete' class='cart' data-id='$id_paquete'>Eliminar</a>";
+                        echo "<a href='../Modelo/Eliminar_Paquete.php?id_paquete=$id_paquete' class='cart' data-id='$id_paquete'>Eliminar</a>";
                         echo "</div>";
                         echo "</div>";
                     }
@@ -1174,7 +1174,7 @@ echo '</pre>';
                 const confirmacion = confirm('¿Estás seguro de que deseas eliminar este paquete?');
                 if (confirmacion) {
                     // Redirige a una página PHP para manejar la eliminación
-                    window.location.href = `../Model/Eliminar_Paquete.php?id_paquete=${paqueteId}`;
+                    window.location.href = `../Modelo/Eliminar_Paquete.php?id_paquete=${paqueteId}`;
                 }
             });
         });

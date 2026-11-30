@@ -112,19 +112,19 @@ $result = mysqli_query($conn, $sql);
             </li>
 
             <li>
-              <a href="./vis/Nosotros.php" class="navbar-link" data-nav-link>Nosotros</a>
+              <a href="./Vista/Nosotros.php" class="navbar-link" data-nav-link>Nosotros</a>
             </li>
 
             <li>
-              <a href="./vis/Destinos.php" class="navbar-link" data-nav-link>Destinos</a>
+              <a href="./Vista/Destinos.php" class="navbar-link" data-nav-link>Destinos</a>
             </li>
 
             <li>
-              <a href="./vis/Blogs.php" class="navbar-link" data-nav-link>Blog</a>
+              <a href="./Vista/Blogs.php" class="navbar-link" data-nav-link>Blog</a>
             </li>
 
             <li>
-              <a href="./vis/Paquetes.php" class="navbar-link" data-nav-link>Paquetes</a>
+              <a href="./Vista/Paquetes.php" class="navbar-link" data-nav-link>Paquetes</a>
             </li>
 
 
@@ -156,7 +156,7 @@ $result = mysqli_query($conn, $sql);
           </p>
 
           <div class="btn-group">
-            <button class="btn btn-primary" onclick="window.location.href='./vis/Blogs.php'">Leer más</button>
+            <button class="btn btn-primary" onclick="window.location.href='./Vista/Blogs.php'">Leer más</button>
 
             <button class="btn btn-secondary" onclick="showMessage()">Reservar Ahora</button>
 
@@ -294,7 +294,7 @@ $result = mysqli_query($conn, $sql);
             }
             ?>
           </ul>
-          <button class="btn btn-primary" onclick="window.location.href='./vis/Destinos.php'">Más destinos</button>
+          <button class="btn btn-primary" onclick="window.location.href='./Vista/Destinos.php'">Más destinos</button>
 
         </div>
       </section>
@@ -409,7 +409,7 @@ $result = mysqli_query($conn, $sql);
             ?>
           </ul>
 
-          <button class="btn btn-primary" onclick="window.location.href='./vis/Paquetes.php'">Ver todos los paquetes</button>
+          <button class="btn btn-primary" onclick="window.location.href='./Vista/Paquetes.php'">Ver todos los paquetes</button>
 
         </div>
       </section>

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -110,7 +110,7 @@ echo '</pre>';
 
             <!-- Formulario de Viaje -->
             <div class="form-container">
-                <form action="../Model/IngresarA.php" method="post" enctype="multipart/form-data">
+                <form action="../Modelo/IngresarA.php" method="post" enctype="multipart/form-data">
                     <div class="form-header">
                         <div class="title">
                             <h1>Nuevo Viaje</h1>

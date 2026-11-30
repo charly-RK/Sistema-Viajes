@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -138,7 +138,7 @@ if ($result->num_rows > 0) {
             <h1>Nuevo Registro de Destino</h1>
             <!-- Formulario de Destino -->
             <div class="form-container">
-                <form id="destinoForm" action="../Model/Ingresar_D.php" method="post" enctype="multipart/form-data">
+                <form id="destinoForm" action="../Modelo/Ingresar_D.php" method="post" enctype="multipart/form-data">
                     <div class="form-header">
                         <div class="title">
                             <h1>Nuevo Destino</h1>

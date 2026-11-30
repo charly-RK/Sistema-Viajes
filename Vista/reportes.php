@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start(); // Inicia la sesión
 include("../Config/conexion.php");
 
@@ -142,43 +142,43 @@ if ($result->num_rows > 0) {
                 <div class="report">
                     <h2>Reporte de Usuarios con Más Reservas</h2>
                     <p>Este reporte muestra los usuarios que han realizado la mayor cantidad de reservas. Ofrece una visión general de los usuarios más activos en términos de reservas.</p>
-                    <a href="../Model/Reporte_1.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_1.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Paquetes Más Reservados</h2>
                     <p>Este reporte detalla los paquetes turísticos que han sido más reservados. Permite identificar los paquetes más populares entre los usuarios.</p>
-                    <a href="../Model/Reporte_2.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_2.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Cantidad de Reservas por Día</h2>
                     <p>Este reporte proporciona una visualización de la cantidad de reservas realizadas cada día. Facilita el análisis de las tendencias diarias en las reservas.</p>
-                    <a href="../Model/Reporte_3.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_3.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Paquetes Menos Reservados</h2>
                     <p>Este reporte identifica los paquetes que han recibido menos reservas. Es útil para entender cuáles paquetes tienen menos demanda.</p>
-                    <a href="../Model/Reporte_4.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_4.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Top 3 Paquetes Económicos</h2>
                     <p>Este reporte destaca los tres paquetes más económicos. Proporciona una comparación de los paquetes con los precios más bajos.</p>
-                    <a href="../Model/Reporte_5.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_5.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Top 3 Paquetes Costosos</h2>
                     <p>Este reporte muestra los tres paquetes más costosos. Ofrece una visión de los paquetes con los precios más altos.</p>
-                    <a href="../Model/Reporte_6.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_6.php" class="btn">Ir al Reporte</a>
                 </div>
 
                 <div class="report">
                     <h2>Reporte de Top 3 Destinos con Mejor Reseña</h2>
                     <p>Este reporte presenta los tres destinos con las mejores reseñas. Permite identificar los destinos más valorados por los usuarios.</p>
-                    <a href="../Model/Reporte_7.php" class="btn">Ir al Reporte</a>
+                    <a href="../Modelo/Reporte_7.php" class="btn">Ir al Reporte</a>
                 </div>
             </div>
 

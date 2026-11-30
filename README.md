@@ -18,9 +18,9 @@ Web-based travel agency management system for booking travel packages, managing 
 
 ### Database setup
 1. Ensure your MySQL server is running.
-2. Import the database schema from `database/schema.sql`:
+2. Import the database schema from `BaseDatos/schema.sql`:
 ```bash
-mysql -u root -p < database/schema.sql
+mysql -u root -p < BaseDatos/schema.sql
 ```
 This creates the `agencia` database and all required tables: `destinos`, `usuarios`, `paquetes`, and `reservas`.
 
@@ -48,11 +48,10 @@ Then navigate to `http://localhost:8000` in your web browser.
 ## Project structure
 - `Config/`: Centralized database connection logic.
 - `Controlador/`: Central routing controller (`controlador.php`).
-- `Model/`: Business logic, mutations, and PDF reporting scripts.
-- `Vista/`: Administrative and authenticated user views.
-- `vis/`: Public landing views for unauthenticated visitors.
-- `contenido/`: Styles, client scripts, and authentication views (`login.php`, `registro.php`).
-- `database/`: Database DDL schema script (`schema.sql`).
+- `Modelo/`: Business logic, mutations, and PDF reporting scripts.
+- `Vista/`: Administrative, public catalog, and authenticated user views.
+- `contenido/`: Styles, client scripts, and authentication views (`login.php`, `ingreso.php`).
+- `BaseDatos/`: Database DDL schema script (`schema.sql`).
 - `docs/`: System architecture documentation (`docs/architecture.md`).
 - `fpdf186/`: FPDF library for generating PDF reports.
 

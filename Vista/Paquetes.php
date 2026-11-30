@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 include("../Config/conexion.php");
 session_start(); // Inicia la sesión
@@ -602,7 +602,7 @@ echo '</pre>';
               formData.append('cantidad_personas', parseInt(document.getElementById('cantidadPersonas').value));
               formData.append('id_user', idUser);
 
-              fetch('../Model/Reservaciones.php', {
+              fetch('../Modelo/Reservaciones.php', {
                   method: 'POST',
                   body: formData
                 })

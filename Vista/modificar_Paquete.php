@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 include("../Config/conexion.php");
 
@@ -119,7 +119,7 @@ echo '</pre>';
             <h1>Modificar Paquete</h1>
             <!-- Formulario de Modificación de Paquete -->
             <div class="form-container">
-                <form id="modificarPaqueteForm" action="../Model/Modificar_Paquete.php" method="post" enctype="multipart/form-data">
+                <form id="modificarPaqueteForm" action="../Modelo/Modificar_Paquete.php" method="post" enctype="multipart/form-data">
                     <div class="form-header">
                         <div class="title">
                             <h1>Modificar Paquete</h1>
